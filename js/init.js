@@ -1,1 +1,1 @@
-M.FormSelect.init(document.querySelectorAll("select"));
+M.FormSelect.init(document.querySelectorAll("select:not(.browser-default)"));

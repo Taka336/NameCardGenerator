@@ -115,14 +115,19 @@ function createCardRenderer(canvas) {
   }
 
   function drawAttribute(attribute) {
-    const gem = { 鯖: "#70239a", 前: "#1065c4", 網: "#008465", 基: "#cc230a", 全: "#cb8b0b" };
+    const colors = {
+      "企主鯖知": "#70239a", "統導調": "#c45b0a", "前携数析流": "#1065c4",
+      "網守検支": "#008465", "基盾機": "#cc230a", "全技皇将": "#cb8b0b",
+      "美探彩遊伝": "#ad2366",
+    };
+    const gem = Object.entries(colors).find(([symbols]) => symbols.includes(attribute))?.[1] || "#666779";
     box(296, 24, 32, 32, gradient(296, 24, 27, 28,
       ["#fff6c8", "#64492a", "#121018", "#fff2b3"]), 16);
     const jewel = ctx.createRadialGradient(308, 31, 0, 312, 40, 15);
     jewel.addColorStop(0, "#fffced");
-    jewel.addColorStop(.35, gem[attribute]);
+    jewel.addColorStop(.35, gem);
     jewel.addColorStop(.86, "#180f24");
-    jewel.addColorStop(1, gem[attribute]);
+    jewel.addColorStop(1, gem);
     box(297, 25, 30, 30, jewel, 15);
     label(attribute, 312.5, 49, 23, 24, "center", "#160d24");
     label(attribute, 312, 48, 23, 24, "center", "white");

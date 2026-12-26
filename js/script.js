@@ -61,11 +61,39 @@ const card = {
   status: "ATK/300　DEF/100",
 };
 
+const specialties = new Map();
+const savedSpecialties = new Map();
+for (const [group, roles] of Object.entries(roleGroups)) {
+  const section = document.createElement("optgroup");
+  section.label = group;
+  for (const [symbol, name, choices] of roles) {
+    section.append(new Option(name, symbol));
+    specialties.set(symbol, choices ? choices.split("、") : []);
+  }
+  cardAttributeInput.append(section);
+}
+cardAttributeInput.value = "鯖";
+
+function updateSpecialties() {
+  const symbol = cardAttributeInput.value;
+  const choices = specialties.get(symbol);
+  document.getElementById("specialties").replaceChildren(
+    ...choices.map(choice => new Option(choice, choice))
+  );
+  cardCategoryInput.placeholder = choices[0] || "なんでも屋";
+  cardCategoryInput.value = savedSpecialties.get(symbol) || "";
+}
+updateSpecialties();
+cardAttributeInput.addEventListener("change", updateSpecialties);
+cardCategoryInput.addEventListener("input", () => {
+  savedSpecialties.set(cardAttributeInput.value, cardCategoryInput.value);
+});
+
 function refreshCard() {
   card.name = cardNameInput.value || cardNameInput.placeholder;
   card.attribute = cardAttributeInput.value;
   card.level = Number(cardLevelInput.value);
-  card.category = `【${cardCategoryInput.value}族／${card.type}】`;
+  card.category = `【${cardCategoryInput.value.trim() || cardCategoryInput.placeholder}族／${card.type}】`;
   card.text = cardTextInput.value || cardTextInput.placeholder;
   card.author = `${accountTypeInput.value}: @${accountIdInput.value || accountIdInput.placeholder}`;
   cardContainer.setAttribute("aria-label",
@@ -79,9 +107,9 @@ cardLevelInput.addEventListener("change", () => {
   card.status = `ATK/${attack}　DEF/${defense}`;
 });
 
-[cardAttributeInput, cardCategoryInput, cardLevelInput, accountTypeInput]
+[cardAttributeInput, cardLevelInput, accountTypeInput]
   .forEach(input => input.addEventListener("change", refreshCard));
-[cardNameInput, cardTextInput, accountIdInput]
+[cardNameInput, cardCategoryInput, cardTextInput, accountIdInput]
   .forEach(input => input.addEventListener("input", refreshCard));
 
 artwork.onload = refreshCard;
@@ -107,7 +135,7 @@ tweetBtn.addEventListener("click", () => {
   const params = new URLSearchParams({
     text: `${card.name} (${card.attribute})属性\nレベル ${card.level}\n\n${card.category}\n${card.text}\n\n${card.status}\n\n`,
     url: location.href,
-    hashtags: "エンジニアの名刺",
+    hashtags: "開発チームの名刺",
   });
   window.open("https://twitter.com/share?" + params);
 });

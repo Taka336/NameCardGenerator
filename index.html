@@ -45,14 +45,8 @@
           </div>
 
           <div class="input-field col s12">
-            <select name="card-attribute" id="card-attribute-input" required>
-              <option value="鯖" selected>サーバーサイドエンジニア</option>
-              <option value="前">フロントエンドエンジニア</option>
-              <option value="網">ネットワークエンジニア</option>
-              <option value="基">インフラエンジニア</option>
-              <option value="全">フルスタックエンジニア</option>
-            </select>
-            <label>属性（業務領域）</label>
+            <label class="active" for="card-attribute-input">属性（職種）</label>
+            <select class="browser-default" name="card-attribute" id="card-attribute-input" required></select>
           </div>
 
           <div class="input-field col s12">
@@ -66,10 +60,18 @@
               <option value="7">30年以上40年未満</option>
               <option value="8">40年以上</option>
             </select>
-            <label>レベル（エンジニア歴）</label>
+            <label>レベル（経験年数）</label>
           </div>
 
-          <div class="file-field input-field col s12 m6">
+          <div class="input-field col s12">
+            <input type="text" id="card-category-input" list="specialties"
+              autocomplete="off" aria-describedby="specialty-help" />
+            <datalist id="specialties"></datalist>
+            <label class="active" for="card-category-input">種族（得意領域）</label>
+            <span class="helper-text" id="specialty-help">職種別の候補を検索するか、自由に入力できます。</span>
+          </div>
+
+          <div class="file-field input-field col s12">
             <div class="btn">
               <span>画像</span>
               <input
@@ -87,22 +89,11 @@
             </div>
           </div>
 
-          <div class="input-field col s12 m6">
-            <select name="card-level" id="card-category-input" required>
-              <option value="JavaScript" selected>JavaScript</option>
-              <option value="C++">C++</option>
-              <option value="Python">Python</option>
-              <option value="Java">Java</option>
-              <option value="Go">Go</option>
-            </select>
-            <label>種族（メイン言語）</label>
-          </div>
-
           <div class="input-field col s12">
             <textarea
               id="card-text-input"
               class="materialize-textarea"
-              placeholder="何を考えているのかさっぱりわからない新人のエンジニア。たまに怒ると怖い。"
+              placeholder="何を考えているのかさっぱりわからない新人。たまに怒ると怖い。"
             ></textarea>
             <label for="card-text-input">カードテキスト（自己紹介）</label>
           </div>
@@ -136,6 +127,7 @@
     </div>
 
     <script src="./js/materialize.js"></script>
+    <script src="./js/roles.js"></script>
     <script src="./js/init.js"></script>
     <script src="./js/card.js"></script>
     <script src="./js/script.js"></script>
