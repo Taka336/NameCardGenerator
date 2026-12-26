@@ -92,7 +92,7 @@ async function loadArtwork(file) {
   currentRequest = next;
   download.disabled = true;
   message.value = "";
-  const url = file ? URL.createObjectURL(file) : "./image/001.jpg";
+  const url = file ? URL.createObjectURL(file) : "./image/001.webp";
   try {
     if (file && !["image/jpeg", "image/png"].includes(file.type)) {
       throw new TypeError("Unsupported image type");
