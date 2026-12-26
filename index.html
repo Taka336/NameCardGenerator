@@ -1,135 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
   <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1.0"
-    />
-
-    <title>NameCardGenerator</title>
-    <link
-      href="./css/materialize.css"
-      type="text/css"
-      rel="stylesheet"
-      media="screen,projection"
-    />
-    <link
-      href="./css/style.css"
-      type="text/css"
-      rel="stylesheet"
-      media="screen,projection"
-    />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NameCardGenerator | 開発チームの名刺</title>
+    <meta name="description" content="職種、得意領域、写真から開発チームの名刺カードを作って、PNGで保存できます。">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./js/app.js"></script>
   </head>
   <body>
-    <nav>
-      <div class="nab-wrapper">
-        <a href="/" class="brand-logo center">NameCardGenerator</a>
-      </div>
-    </nav>
-
-    <div class="container">
-      <div class="row">
-        <div class="col s12 l6">
-          <canvas id="card-container" width="1062" height="1548" role="img"></canvas>
-          <div class="frame-options" role="group" aria-label="カードの種類">
-            <button type="button" value="通常" aria-pressed="true">通常（黄土色）</button>
-            <button type="button" value="効果" aria-pressed="false">効果（赤褐色）</button>
-          </div>
+    <header><h1>NameCardGenerator</h1></header>
+    <main>
+      <section class="preview" aria-label="カードプレビュー">
+        <canvas id="card-container" width="1062" height="1548" role="img"></canvas>
+        <div class="frame-options" role="group" aria-label="カードの種類">
+          <button type="button" value="通常" aria-pressed="true">通常（黄土色）</button>
+          <button type="button" value="効果" aria-pressed="false">効果（赤褐色）</button>
         </div>
+      </section>
 
-        <div class="col s12 l6">
-          <div class="input-field col s12">
-            <input type="text" id="card-name-input" placeholder="ほげほげ" />
-            <label for="card-name-input">カード名</label>
-          </div>
-
-          <div class="input-field col s12">
-            <label class="active" for="card-attribute-input">属性（職種）</label>
-            <select class="browser-default" name="card-attribute" id="card-attribute-input" required></select>
-          </div>
-
-          <div class="input-field col s12">
-            <select name="card-level" id="card-level-input" required>
-              <option value="1" selected>1年未満</option>
-              <option value="2">1年以上3年未満</option>
-              <option value="3">3年以上5年未満</option>
-              <option value="4">5年以上10年未満</option>
-              <option value="5">10年以上20年未満</option>
-              <option value="6">20年以上30年未満</option>
-              <option value="7">30年以上40年未満</option>
-              <option value="8">40年以上</option>
+      <form id="editor" aria-label="カード編集">
+        <label>カード名
+          <input id="card-name-input" type="text" placeholder="ほげほげ">
+        </label>
+        <label>属性（職種）
+          <select id="card-attribute-input"></select>
+        </label>
+        <label>レベル（経験年数）
+          <select id="card-level-input">
+            <option value="1">1年未満</option>
+            <option value="2">1年以上3年未満</option>
+            <option value="3">3年以上5年未満</option>
+            <option value="4">5年以上10年未満</option>
+            <option value="5">10年以上20年未満</option>
+            <option value="6">20年以上30年未満</option>
+            <option value="7">30年以上40年未満</option>
+            <option value="8">40年以上</option>
+          </select>
+        </label>
+        <label>種族（得意領域）
+          <input id="card-category-input" type="text" list="specialties"
+            autocomplete="off" aria-describedby="specialty-help">
+        </label>
+        <datalist id="specialties"></datalist>
+        <small id="specialty-help">職種別の候補を検索するか、自由に入力できます。</small>
+        <label>カード画像
+          <input id="card-image-input" type="file" accept="image/png,image/jpeg">
+        </label>
+        <label>カードテキスト（自己紹介）
+          <textarea id="card-text-input" rows="3"
+            placeholder="何を考えているのかさっぱりわからない新人。たまに怒ると怖い。"></textarea>
+        </label>
+        <div class="pair">
+          <label>ソーシャルアカウント
+            <select id="account-type-input">
+              <option>GitHub</option>
+              <option>Twitter</option>
             </select>
-            <label>レベル（経験年数）</label>
-          </div>
-
-          <div class="input-field col s12">
-            <input type="text" id="card-category-input" list="specialties"
-              autocomplete="off" aria-describedby="specialty-help" />
-            <datalist id="specialties"></datalist>
-            <label class="active" for="card-category-input">種族（得意領域）</label>
-            <span class="helper-text" id="specialty-help">職種別の候補を検索するか、自由に入力できます。</span>
-          </div>
-
-          <div class="file-field input-field col s12">
-            <div class="btn">
-              <span>画像</span>
-              <input
-                type="file"
-                accept=".png, .jpg, .jpeg"
-                id="card-image-input"
-              />
-            </div>
-            <div class="file-path-wrapper">
-              <input
-                class="file-path validate"
-                type="text"
-                placeholder="hogehoge.jpg"
-              />
-            </div>
-          </div>
-
-          <div class="input-field col s12">
-            <textarea
-              id="card-text-input"
-              class="materialize-textarea"
-              placeholder="何を考えているのかさっぱりわからない新人。たまに怒ると怖い。"
-            ></textarea>
-            <label for="card-text-input">カードテキスト（自己紹介）</label>
-          </div>
-
-          <div class="input-field col s6">
-            <select name="account-id" id="account-type-input" required>
-              <option value="GitHub" selected>GitHub</option>
-              <option value="Twitter">Twitter</option>
-            </select>
-            <label>ソーシャルアカウント</label>
-          </div>
-
-          <div class="input-field col s6">
-            <input type="text" id="account-id-input" placeholder="HogeHoge" />
-            <label for="account-id-input">アカウントID</label>
-          </div>
-
-          <div class="col s6">
-            <div class="btn blue" id="download-btn">
-              画像を保存
-            </div>
-          </div>
-
-          <div class="col s6">
-            <div class="btn blue" id="tweet-btn">
-              ツイート
-            </div>
-          </div>
+          </label>
+          <label>アカウントID
+            <input id="account-id-input" type="text" placeholder="HogeHoge">
+          </label>
         </div>
-      </div>
-    </div>
-
-    <script src="./js/materialize.js"></script>
-    <script src="./js/roles.js"></script>
-    <script src="./js/init.js"></script>
-    <script src="./js/card.js"></script>
-    <script src="./js/script.js"></script>
+        <div class="pair">
+          <button id="download-btn" type="button" disabled>画像を保存</button>
+          <button id="tweet-btn" type="button">Xでシェア</button>
+        </div>
+        <output id="message" role="status"></output>
+      </form>
+    </main>
   </body>
 </html>

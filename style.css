@@ -1,0 +1,105 @@
+#card-container {
+  display: block;
+  width: 354px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 18px;
+  border-radius: 2.25% / 1.55%;
+  box-shadow: 0 2px 0 #111014, 0 4px 5px #21180542, 0 16px 28px -8px #30221355;
+}
+
+.frame-options {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.frame-options button {
+  border: 1px solid #c7bdab;
+  background: white;
+  border-radius: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.frame-options button[aria-pressed="true"] {
+  background: #28283a;
+  color: white;
+  border-color: #28283a;
+}
+
+.frame-options button:focus-visible {
+  outline: 2px solid #00897b;
+  outline-offset: 2px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #242536;
+  background: #fafafa;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0;
+  padding: 14px;
+  font-size: 1.5rem;
+  text-align: center;
+  color: white;
+  background: #ba3949;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 354px minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 84px);
+  align-items: start;
+  max-width: 990px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 801px) and (min-height: 650px) {
+  .preview { position: sticky; top: 24px; }
+}
+
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    max-width: 540px;
+    margin: 24px auto;
+    padding: 0 14px;
+  }
+}
+
+form, label { display: grid; gap: 6px; min-width: 0; }
+form { gap: 16px; grid-template-columns: minmax(0, 1fr); }
+label { font-size: .875rem; font-weight: 600; }
+small { margin-top: -12px; color: #585b6a; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+input, select, textarea, button {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #b9bec9;
+  background: white;
+  color: inherit;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font: 400 1rem/1.4 system-ui, sans-serif;
+}
+
+textarea { resize: vertical; }
+button, input[type="file"] { cursor: pointer; }
+button { font-weight: 600; }
+.frame-options button { width: auto; font-size: .875rem; }
+#download-btn { background: #145ca6; color: white; border: none; }
+button:disabled { opacity: .6; cursor: wait; }
+button:hover { filter: brightness(.94); }
+:focus-visible { outline: 3px solid #1976ba; outline-offset: 2px; }
+output { color: #9b1930; }
