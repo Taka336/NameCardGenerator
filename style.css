@@ -70,7 +70,7 @@ main {
   overflow: hidden;
   position: relative;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr auto auto;
   padding: 18px 22px 24px;
   background:
     radial-gradient(#aba0ff22 .8px, transparent 1px) center / 18px 18px,
@@ -115,7 +115,7 @@ main {
 .orbit i:nth-child(2) { top: 79%; right: 12%; width: 24px; }
 .orbit i:nth-child(3) { top: 50%; left: -4%; width: 9px; }
 .orbit i:nth-child(4) { top: 41%; right: -3%; width: 12px; }
-#zoom { position: relative; cursor: zoom-in; width: min(76%, clamp(292px, 41vh, 370px)); }
+#zoom { position: relative; cursor: zoom-in; width: min(76%, clamp(260px, 36vh, 356px)); }
 canvas, #viewer img {
   display: block;
   width: 100%;
@@ -280,3 +280,37 @@ body:has(dialog[open]) { overflow: hidden; }
 #share-dialog textarea { margin-bottom: 12px; }
 #share-status { color: var(--accent); }
 #share-dialog [hidden] { display: none; }
+
+.rarities {
+  position: relative;
+  margin: 12px auto 0;
+  width: min(100%, 420px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.rarities label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 6px 0;
+  cursor: pointer;
+  font-size: clamp(10px, 2.85vw, 12px);
+  color: #b6b6cc;
+  background: #131320cc;
+  border: 1px solid #ffffff20;
+  border-radius: 10px;
+}
+.rarities label:has(:checked) { border-color: var(--accent); background: #393451; color: white; }
+.rarities label:is(:hover, :focus-within) { border-color: #e5deff; }
+.rarities label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rarities input { position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rarities b { font: italic 900 18px/1.2 Arial, sans-serif; padding-inline: 4px; color: #c2c1d2; }
+.rarities input[value="R"] + b { background: linear-gradient(170deg,#969dbb 24%,white 48%,#98a6bd 67%,white); }
+.rarities input[value="SR"] + b { background: linear-gradient(125deg,#a1faff 18%,#bdf5cd,#ffe7ab,#ffa8ea,#9dceff); }
+.rarities input[value="UR"] + b { background: linear-gradient(165deg,#ffb842 22%,#fffcc7 42%,#ffc044 67%,#fff2a4); }
+.rarities input:not([value="N"]) + b { background-clip: text; color: transparent; }
+@media (forced-colors: active) {
+  .rarities b { color: ButtonText !important; }
+  .rarities label:has(:checked) { outline: 2px solid Highlight; }
+}

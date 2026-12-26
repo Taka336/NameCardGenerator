@@ -1,5 +1,5 @@
 import { cardStamp, formatStats, rollStats, shareText, shareUrl } from "./card.js?v=share3";
-import { createCardRenderer } from "./renderer.js";
+import { createCardRenderer } from "./renderer.js?v=foil1";
 import { roleGroups } from "./roles.js";
 
 const canvas = document.querySelector("#card-container");
@@ -12,6 +12,7 @@ const imageInput = document.querySelector("#card-image-input");
 const shareButton = document.querySelector("#tweet-btn");
 const download = document.querySelector("#download-btn");
 const message = document.querySelector("#message");
+const rarities = document.querySelector(".rarities");
 const frames = document.querySelectorAll(".frame-options button");
 
 const specialties = new Map();
@@ -52,6 +53,7 @@ function readCard() {
     ...stamp,
     ...stats,
     type,
+    rarity: rarities.querySelector(":checked").value,
     name: valueOrDefault("#card-name-input"),
     attribute: role.value,
     level: Number(level.value),
@@ -64,7 +66,7 @@ function readCard() {
 function render() {
   const card = readCard();
   canvas.setAttribute("aria-label", [
-    card.name, card.attribute, `レベル ${card.level}`, card.category,
+    card.name, card.rarity, card.attribute, `レベル ${card.level}`, card.category,
     card.text, formatStats(card), card.author,
   ].join("、"));
   document.querySelector("#overflow").hidden = !drawCard(card, artwork);
@@ -78,6 +80,8 @@ editor.addEventListener("input", ({ target }) => {
   if (target === level) stats = rollStats(Number(level.value));
   render();
 });
+
+rarities.addEventListener("change", render);
 
 for (const button of frames) {
   button.addEventListener("click", () => {
@@ -246,6 +250,7 @@ document.querySelector("#reset-editor").addEventListener("click", () => {
   savedSpecialties.clear();
   stats = { attack: 300, defense: 100 };
   setFrame("通常");
+  rarities.querySelector('[value="N"]').checked = true;
   updateSpecialties();
   render();
   loadArtwork();

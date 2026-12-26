@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>NameCardGenerator | 開発チームの名刺</title>
     <meta name="description" content="職種、得意領域、写真から開発チームの名刺カードを作って、PNGで保存できます。">
-    <link rel="stylesheet" href="./style.css?v=share2">
-    <script type="module" src="./js/app.js?v=share3"></script>
+    <link rel="stylesheet" href="./style.css?v=foil1">
+    <script type="module" src="./js/app.js?v=foil1"></script>
   </head>
   <body>
     <header>
@@ -43,6 +43,12 @@
           <div class="frame-options" role="group" aria-label="カードの種類">
             <button value="通常" aria-pressed="true"><span></span>通常</button>
             <button value="効果" aria-pressed="false"><span></span>効果</button>
+          </div>
+          <div class="rarities" role="radiogroup" aria-label="レアリティ">
+            <label><input type="radio" name="rarity" value="N" checked><b>N</b>ノーマル</label>
+            <label><input type="radio" name="rarity" value="R"><b>R</b>レア</label>
+            <label><input type="radio" name="rarity" value="SR"><b>SR</b>スーパーレア</label>
+            <label><input type="radio" name="rarity" value="UR"><b>UR</b>ウルトラレア</label>
           </div>
         </div>
         <div class="actions">
@@ -133,7 +139,7 @@
       <ol>
         <li>カード名や職種を入力します。経験年数を変えると、レベルと攻撃力・守備力が変わります。</li>
         <li>画像を選びます。正方形に合わせて中央を切り抜きます。画像はブラウザ内で処理されます。</li>
-        <li>通常・効果の枠を選び、カードをタップすると拡大できます。</li>
+        <li>通常・効果の枠とレアリティを選びます。Rは名前に銀箔、SRは絵にホログラム、URは名前に金箔と絵にホログラムが入ります。カードをタップすると拡大できます。</li>
         <li>「画像を保存」でPNGをダウンロードできます。対応端末では「シェア」から「画像付きで共有」を押し、Xを選びます。本文のみのリンクを使う場合は、保存した画像を添付してください。</li>
       </ol>
     </dialog>

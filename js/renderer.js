@@ -1,3 +1,5 @@
+import { createHologram, drawFoilName } from "./foil.js";
+
 // Print at 3x preview resolution, with the 59:86 aspect ratio of a small card.
 export function createCardRenderer(canvas) {
   const width = 354, height = 516;
@@ -150,11 +152,16 @@ export function createCardRenderer(canvas) {
     ctx.fill();
   }
 
+  let hologram;
   return function drawCard(card, image) {
     ctx.clearRect(0, 0, width, height);
     if (!frames.has(card.type)) makeFrame(card.type);
     else ctx.drawImage(frames.get(card.type), 0, 0, width, height);
-    label(card.name, 29, 49, 24, 260);
+    if (card.rarity === "R" || card.rarity === "UR") {
+      drawFoilName(ctx, card.name, "700 24px " + serif, card.rarity === "UR");
+    } else {
+      label(card.name, 29, 49, 24, 260);
+    }
     drawAttribute(card.attribute);
     for (let i = 0; i < card.level; i++) drawStar(304 - i * 24);
 
@@ -162,6 +169,20 @@ export function createCardRenderer(canvas) {
       const w = image.naturalWidth, h = image.naturalHeight;
       const crop = Math.min(w, h);
       ctx.drawImage(image, (w - crop) / 2, (h - crop) / 2, crop, crop, 41, 94, 272, 272);
+      if (card.rarity === "SR" || card.rarity === "UR") {
+        hologram ??= createHologram(272 * scale);
+        ctx.save();
+        ctx.globalCompositeOperation = "overlay";
+        ctx.drawImage(hologram, 41, 94, 272, 272);
+        // Retain a trace of color even over pure white artwork.
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = .18;
+        ctx.drawImage(hologram, 41, 94, 272, 272);
+        ctx.globalCompositeOperation = "screen";
+        ctx.globalAlpha = .63;
+        ctx.drawImage(hologram, 41, 94, 272, 272);
+        ctx.restore();
+      }
       for (let i = 0; i < 5; i++) {
         box(41, 94 + i, 272, 1, `rgba(0,0,0,${(5-i)/20})`);
         box(41 + i, 94, 1, 272, `rgba(0,0,0,${(5-i)/30})`);
