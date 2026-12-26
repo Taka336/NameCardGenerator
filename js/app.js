@@ -1,5 +1,5 @@
-import { cardStamp, formatStats, rollStats, shareText, shareUrl } from "./card.js?v=share3";
-import { createCardRenderer } from "./renderer.js?v=foil1";
+import { cardStamp, drawEdition, formatStats, rollStats, shareText, shareUrl } from "./card.js?v=edition1";
+import { createCardRenderer } from "./renderer.js?v=edition1";
 import { roleGroups } from "./roles.js";
 
 const canvas = document.querySelector("#card-container");
@@ -12,8 +12,16 @@ const imageInput = document.querySelector("#card-image-input");
 const shareButton = document.querySelector("#tweet-btn");
 const download = document.querySelector("#download-btn");
 const message = document.querySelector("#message");
-const rarities = document.querySelector(".rarities");
-const frames = document.querySelectorAll(".frame-options button");
+const rarityNames = { N: "ノーマル", R: "レア", SR: "スーパーレア", UR: "ウルトラレア" };
+
+function rollEdition() {
+  const edition = drawEdition();
+  document.querySelector(".stage").dataset.rarity = edition.rarity;
+  document.querySelector("#frame-type").textContent = edition.type;
+  document.querySelector("#grade").textContent = edition.rarity;
+  document.querySelector("#finish").textContent = rarityNames[edition.rarity];
+  return edition;
+}
 
 const specialties = new Map();
 const savedSpecialties = new Map();
@@ -39,7 +47,7 @@ function updateSpecialties() {
 
 const stamp = cardStamp();
 let stats = { attack: 300, defense: 100 };
-let type = "通常";
+let edition = rollEdition();
 let artwork = new Image();
 
 function valueOrDefault(selector) {
@@ -52,12 +60,11 @@ function readCard() {
   return {
     ...stamp,
     ...stats,
-    type,
-    rarity: rarities.querySelector(":checked").value,
+    ...edition,
     name: valueOrDefault("#card-name-input"),
     attribute: role.value,
     level: Number(level.value),
-    category: `【${specialty.value.trim() || specialty.placeholder}族／${type}】`,
+    category: `【${specialty.value.trim() || specialty.placeholder}族／${edition.type}】`,
     text: valueOrDefault("#card-text-input"),
     author: `${account}: @${valueOrDefault("#account-id-input").replace(/^@/, "")}`,
   };
@@ -66,7 +73,7 @@ function readCard() {
 function render() {
   const card = readCard();
   canvas.setAttribute("aria-label", [
-    card.name, card.rarity, card.attribute, `レベル ${card.level}`, card.category,
+    card.name, rarityNames[card.rarity], card.attribute, `レベル ${card.level}`, card.category,
     card.text, formatStats(card), card.author,
   ].join("、"));
   document.querySelector("#overflow").hidden = !drawCard(card, artwork);
@@ -80,15 +87,6 @@ editor.addEventListener("input", ({ target }) => {
   if (target === level) stats = rollStats(Number(level.value));
   render();
 });
-
-rarities.addEventListener("change", render);
-
-for (const button of frames) {
-  button.addEventListener("click", () => {
-    setFrame(button.value);
-    render();
-  });
-}
 
 // Only the most recent upload may replace the last successfully decoded image.
 let currentRequest;
@@ -237,20 +235,14 @@ document.querySelector("#copy-post").addEventListener("click", async () => {
   }
 });
 
-function setFrame(value) {
-  type = value;
-  for (const option of frames) option.setAttribute("aria-pressed", option.value === value);
-}
-
 editor.addEventListener("submit", event => event.preventDefault());
 document.querySelector("#reset-editor").addEventListener("click", () => {
-  if (!confirm("入力した内容と画像をリセットしますか？")) return;
+  if (!confirm("入力内容と画像をリセットし、カードの種類とレアリティを再抽選しますか？")) return;
   editor.reset();
   role.value = "鯖";
   savedSpecialties.clear();
   stats = { attack: 300, defense: 100 };
-  setFrame("通常");
-  rarities.querySelector('[value="N"]').checked = true;
+  edition = rollEdition();
   updateSpecialties();
   render();
   loadArtwork();

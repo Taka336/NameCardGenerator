@@ -32,3 +32,11 @@ export function shareUrl(card, url) {
   const params = new URLSearchParams({ text: postBody(card), url });
   return "https://x.com/intent/tweet?" + params;
 }
+
+// Draw independently of the stats and keep both results for the whole edit.
+export function drawEdition(random = Math.random) {
+  const type = random() < 0.5 ? "通常" : "効果";
+  const roll = random();
+  const rarity = roll < .55 ? "N" : roll < .80 ? "R" : roll < .95 ? "SR" : "UR";
+  return { type, rarity };
+}

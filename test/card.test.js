@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cardStamp, rollStats, shareText, shareUrl } from "../js/card.js";
+import { cardStamp, drawEdition, rollStats, shareText, shareUrl } from "../js/card.js";
 import { roleGroups } from "../js/roles.js";
 
 test("日付と番号は同じローカル時刻から生成する", () => {
@@ -49,4 +49,17 @@ test("共有文は記号や改行を保持し、アカウントIDは含めない
   assert.equal(shareText(card, url), params.get("text") + url);
   assert.equal(params.get("url"), url);
   assert.equal(params.get("text"), "A&B (企)属性\nレベル 4\n\n【C++族／通常】\n企画\n開発\n\nATK/1600　DEF/1200\n\n");
+});
+
+test("通常と効果のどちらも N 55%、R 25%、SR 15%、UR 5% で独立に抽選する", () => {
+  for (const [frame, type] of [[0, "通常"], [.5, "効果"]]) {
+    const counts = { N: 0, R: 0, SR: 0, UR: 0 };
+    for (let i = 0; i < 100; i++) {
+      const rolls = [frame, i / 100];
+      const result = drawEdition(() => rolls.shift());
+      assert.equal(result.type, type);
+      counts[result.rarity]++;
+    }
+    assert.deepEqual(counts, { N: 55, R: 25, SR: 15, UR: 5 });
+  }
 });
