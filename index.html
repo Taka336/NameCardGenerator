@@ -7,14 +7,7 @@
       content="width=device-width, initial-scale=1, maximum-scale=1.0"
     />
 
-    <!-- JavaScript -->
-    <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
-
-    <!-- CSS  -->
-    <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      rel="stylesheet"
-    />
+    <title>NameCardGenerator</title>
     <link
       href="./css/materialize.css"
       type="text/css"
@@ -38,62 +31,10 @@
     <div class="container">
       <div class="row">
         <div class="col s12 l6">
-          <div class="card-container" id="card-container">
-            <div class="card-inner-container">
-              <div class="card-name-container">
-                <div class="card-name" id="card-name">ほげほげ</div>
-                <div class="card-attribute-container">
-                  <div class="card-attribute" id="card-attribute">鯖</div>
-                </div>
-              </div>
-
-              <div class="card-level-container" id="card-level-container">
-                <div class="card-star"></div>
-              </div>
-
-              <div class="card-image-container">
-                <div class="card-image-inner-container">
-                  <img
-                    src="./image/001.jpg"
-                    class="card-image"
-                    id="card-image"
-                  />
-                </div>
-              </div>
-
-              <div class="card-number-container">
-                <div class="card-number" id="card-number"></div>
-              </div>
-
-              <div class="card-description-container">
-                <div class="card-description-inner-container">
-                  <div class="card-category-container">
-                    <div class="card-category">
-                      【<span id="card-category">JavaScript</span>族／通常】
-                    </div>
-                  </div>
-                  <div class="card-text-container">
-                    <div class="card-text" id="card-text">
-                      何を考えているのかさっぱりわからない新人のエンジニア。たまに怒ると怖い。
-                    </div>
-                  </div>
-                  <div class="card-status-container">
-                    <div class="card-status" id="card-status">
-                      ATK/300　DEF/100
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="card-bottom-text-container">
-                <div class="card-date" id="card-date"></div>
-                <div class="card-author" id="card-author">
-                  <span id="account-type">GitHub</span>: @<span id="account-id"
-                    >HogeHoge</span
-                  >
-                </div>
-              </div>
-            </div>
+          <canvas id="card-container" width="1062" height="1548" role="img"></canvas>
+          <div class="frame-options" role="group" aria-label="カードの種類">
+            <button type="button" value="通常" aria-pressed="true">通常（黄土色）</button>
+            <button type="button" value="効果" aria-pressed="false">効果（赤褐色）</button>
           </div>
         </div>
 
@@ -163,7 +104,7 @@
               class="materialize-textarea"
               placeholder="何を考えているのかさっぱりわからない新人のエンジニア。たまに怒ると怖い。"
             ></textarea>
-            <label for="textarea1">カードテキスト（自己紹介）</label>
+            <label for="card-text-input">カードテキスト（自己紹介）</label>
           </div>
 
           <div class="input-field col s6">
@@ -176,41 +117,27 @@
 
           <div class="input-field col s6">
             <input type="text" id="account-id-input" placeholder="HogeHoge" />
-            <label for="card-name-input">アカウントID</label>
+            <label for="account-id-input">アカウントID</label>
           </div>
 
           <div class="col s6">
             <div class="btn blue" id="download-btn">
-              <i class="material-icons left">download</i>画像を保存
+              画像を保存
             </div>
           </div>
 
           <div class="col s6">
             <div class="btn blue" id="tweet-btn">
-              <i class="material-icons left">share</i>ツイート
+              ツイート
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- JavaScript -->
-    <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
     <script src="./js/materialize.js"></script>
     <script src="./js/init.js"></script>
+    <script src="./js/card.js"></script>
     <script src="./js/script.js"></script>
-    <script>
-      !(function (d, s, id) {
-        var js,
-          fjs = d.getElementsByTagName(s)[0],
-          p = /^http:/.test(d.location) ? "http" : "https";
-        if (!d.getElementById(id)) {
-          js = d.createElement(s);
-          js.id = id;
-          js.src = p + "://platform.twitter.com/widgets.js";
-          fjs.parentNode.insertBefore(js, fjs);
-        }
-      })(document, "script", "twitter-wjs");
-    </script>
   </body>
 </html>

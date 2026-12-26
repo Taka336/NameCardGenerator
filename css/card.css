@@ -1,175 +1,35 @@
-.card-container {
-  width: 340px;
-  height: 500px;
-  background-color: #1c2534;
-  position: relative;
-  margin-left: auto;
-  margin-right: auto;
+#card-container {
+  display: block;
+  width: 354px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 18px;
+  border-radius: 2.25% / 1.55%;
+  box-shadow: 0 2px 0 #111014, 0 4px 5px #21180542, 0 16px 28px -8px #30221355;
 }
 
-.card-inner-container {
-  width: 320px;
-  height: 480px;
-  background-color: #bca674;
-  position: absolute;
-  top: 10px;
-  left: 10px;
-}
-
-.card-name-container {
-  width: 300px;
-  height: 38px;
-  background-color: #bb995a;
-  position: absolute;
-  top: 10px;
-  left: 10px;
-}
-
-.card-attribute-container {
-  width: 35px;
-  height: 35px;
-  background-color: #5c3b70;
-  border-radius: 50%;
-  position: absolute;
-  top: 1.5px;
-  left: 260px;
-  text-align: center;
-}
-
-.card-level-container {
-  width: 272px;
-  height: 26px;
-  position: absolute;
-  top: 48px;
-  left: 24px;
-  text-align: right;
-}
-
-.card-image-container {
-  width: 272px;
-  height: 272px;
-  background-color: #324556;
-  position: absolute;
-  top: 74px;
-  left: 24px;
-}
-
-.card-image-inner-container {
-  width: 260px;
-  height: 260px;
-  position: absolute;
-  top: 6px;
-  left: 6px;
-}
-
-.card-number-container {
-  width: 272px;
-  height: 12px;
-  position: absolute;
-  top: 346px;
-  left: 24px;
-  text-align: right;
-}
-
-.card-description-container {
-  width: 305px;
-  height: 105px;
-  background-color: #a48050;
-  position: absolute;
-  top: 360px;
-  left: 7.5px;
-}
-
-.card-description-inner-container {
-  width: 295px;
-  height: 95px;
-  background-color: #f7efdc;
-  position: absolute;
-  top: 5px;
-  left: 5px;
-}
-
-.card-text-container {
-  padding: 0 3px;
-  /* width: 368.75px; */
-  width: 100%;
-}
-
-.card-status-container {
-  width: 290px;
-  height: 20px;
-  position: absolute;
-  top: 75px;
-  left: 2.5px;
-  border-top: black 1px solid;
-}
-
-.card-bottom-text-container {
-  width: 310px;
-  height: 12px;
-  position: absolute;
-  top: 465px;
-  left: 5px;
+.frame-options {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
 }
 
-.card-name-container,
-.card-image-container,
-.card-description-container,
-.card-star {
-  filter: drop-shadow(1px 1px 1px);
+.frame-options button {
+  border: 1px solid #c7bdab;
+  background: white;
+  border-radius: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
 }
 
-.card-name {
-  font-size: 20px;
-  position: absolute;
-  top: 5px;
-  left: 10px;
+.frame-options button[aria-pressed="true"] {
+  background: #28283a;
+  color: white;
+  border-color: #28283a;
 }
 
-.card-attribute {
-  font-size: 23px;
-  color: #fff;
-}
-
-.card-star {
-  width: 20px;
-  height: 20px;
-  background-image: url("../image/star.png");
-  background-size: contain;
-  border-radius: 50%;
-  display: inline-block;
-  margin-top: 3px;
-}
-
-.card-image {
-  width: 100%;
-  height: 100%;
-}
-
-.card-number {
-  font-size: 10px;
-}
-
-.card-category {
-  font-size: 11px;
-}
-
-.card-text {
-  font-size: 10px;
-  /* transform: scale(0.8);
-  transform-origin: 0 0; */
-}
-
-.card-status {
-  font-size: 12px;
-  font-weight: bold;
-  text-align: right;
-}
-
-.card-date,
-.card-author {
-  display: inline-block;
-  font-size: 10px;
+.frame-options button:focus-visible {
+  outline: 2px solid #00897b;
+  outline-offset: 2px;
 }

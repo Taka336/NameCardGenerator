@@ -1,17 +1,4 @@
 const cardContainer = document.getElementById("card-container");
-const cardName = document.getElementById("card-name");
-const cardAttribute = document.getElementById("card-attribute");
-const cardLevelContainer = document.getElementById("card-level-container");
-const cardImage = document.getElementById("card-image");
-const cardNumber = document.getElementById("card-number");
-const cardCategory = document.getElementById("card-category");
-const cardText = document.getElementById("card-text");
-const cardStatus = document.getElementById("card-status");
-const cardDate = document.getElementById("card-date");
-const cardAuthor = document.getElementById("card-author");
-const accountType = document.getElementById("account-type");
-const accountId = document.getElementById("account-id");
-
 const cardNameInput = document.getElementById("card-name-input");
 const cardAttributeInput = document.getElementById("card-attribute-input");
 const cardLevelInput = document.getElementById("card-level-input");
@@ -65,83 +52,69 @@ function getCardNumber() {
   return cardNumber;
 }
 
-cardDate.innerText = getToday();
+const drawCard = createCardRenderer(cardContainer);
+const artwork = new Image();
+const card = {
+  type: "通常",
+  date: getToday(),
+  number: getCardNumber(),
+  status: "ATK/300　DEF/100",
+};
 
-cardNumber.innerText = getCardNumber();
+function refreshCard() {
+  card.name = cardNameInput.value || cardNameInput.placeholder;
+  card.attribute = cardAttributeInput.value;
+  card.level = Number(cardLevelInput.value);
+  card.category = `【${cardCategoryInput.value}族／${card.type}】`;
+  card.text = cardTextInput.value || cardTextInput.placeholder;
+  card.author = `${accountTypeInput.value}: @${accountIdInput.value || accountIdInput.placeholder}`;
+  cardContainer.setAttribute("aria-label",
+    [card.name, card.attribute, `レベル ${card.level}`, card.category,
+      card.text, card.status, card.author].join("、"));
+  drawCard(card, artwork);
+}
 
-cardNameInput.addEventListener("input", function () {
-  cardName.innerText = this.value;
+cardLevelInput.addEventListener("change", () => {
+  const [attack, defense] = getStatus();
+  card.status = `ATK/${attack}　DEF/${defense}`;
 });
 
-cardAttributeInput.addEventListener("change", function () {
-  cardAttribute.innerText = this.value;
-});
+[cardAttributeInput, cardCategoryInput, cardLevelInput, accountTypeInput]
+  .forEach(input => input.addEventListener("change", refreshCard));
+[cardNameInput, cardTextInput, accountIdInput]
+  .forEach(input => input.addEventListener("input", refreshCard));
 
-cardLevelInput.addEventListener("change", function () {
-  let innerHtml = "";
-  for (let i = 0; i < this.value; i++) {
-    innerHtml += '<div class="card-star"></div>';
-  }
-  cardLevelContainer.innerHTML = innerHtml;
-
-  const [attackStatus, defenseStatus] = getStatus();
-  cardStatus.innerText = `ATK/${attackStatus}　DEF/${defenseStatus}`;
-});
-
-cardImageInput.addEventListener("change", function () {
-  const file = this.files[0];
+artwork.onload = refreshCard;
+artwork.src = "./image/001.jpg";
+refreshCard();
+cardImageInput.addEventListener("change", () => {
+  const file = cardImageInput.files[0];
+  if (!file) return;
   const reader = new FileReader();
-
-  reader.addEventListener(
-    "load",
-    function () {
-      cardImage.src = reader.result;
-    },
-    false
-  );
-
-  if (file) {
-    reader.readAsDataURL(file);
-  }
-});
-
-cardCategoryInput.addEventListener("change", function () {
-  cardCategory.textContent = this.value;
-});
-
-cardTextInput.addEventListener("input", function () {
-  cardText.innerText = this.value;
-});
-
-accountTypeInput.addEventListener("change", function () {
-  accountType.innerText = this.value;
-});
-
-accountIdInput.addEventListener("input", function () {
-  accountId.innerText = this.value;
+  reader.onload = () => { artwork.src = reader.result; };
+  reader.readAsDataURL(file);
 });
 
 downloadBtn.addEventListener("click", async () => {
-  const canvas = await html2canvas(cardContainer);
-  let downloadEle = document.createElement("a");
-  downloadEle.href = canvas.toDataURL("image/png");
-  downloadEle.download = "nameCard.png";
-  downloadEle.click();
+  await artwork.decode();
+  const link = document.createElement("a");
+  link.href = cardContainer.toDataURL("image/png");
+  link.download = "nameCard.png";
+  link.click();
 });
 
-tweetBtn.addEventListener("click", function () {
-  const cardCategoryText =
-    document.getElementsByClassName("card-category")[0].innerText;
-  const arr = [
-    `${cardName.innerText} (${cardAttribute.innerText})属性\nレベル ${cardLevelInput.value}`,
-    `${cardCategoryText}\n${cardText.innerText}`,
-    `${cardStatus.innerText}\n\n`,
-  ];
-  const dataURL = encodeURI(location.href);
-  const dataText = encodeURI(arr.join("\n\n"));
-  const dataHashtags = "エンジニアの名刺";
-
-  window.open(
-    `https://twitter.com/share?text=${dataText}&url=${dataURL}&hashtags=${dataHashtags}`
-  );
+tweetBtn.addEventListener("click", () => {
+  const params = new URLSearchParams({
+    text: `${card.name} (${card.attribute})属性\nレベル ${card.level}\n\n${card.category}\n${card.text}\n\n${card.status}\n\n`,
+    url: location.href,
+    hashtags: "エンジニアの名刺",
+  });
+  window.open("https://twitter.com/share?" + params);
 });
+
+const frameButtons = document.querySelectorAll(".frame-options button");
+frameButtons.forEach(button => button.addEventListener("click", () => {
+  card.type = button.value;
+  frameButtons.forEach(option => option.setAttribute("aria-pressed", option === button));
+  refreshCard();
+}));
