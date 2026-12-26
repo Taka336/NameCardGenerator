@@ -9,65 +9,119 @@
     <script type="module" src="./js/app.js"></script>
   </head>
   <body>
-    <header><h1>NameCardGenerator</h1></header>
+    <header>
+      <div class="bar">
+        <h1>
+          <svg class="brand" viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="5" y="6" width="19" height="26" rx="4" transform="rotate(-14 14 19)" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <g transform="rotate(10 22 17)">
+              <rect x="12" y="3" width="21" height="29" rx="4" fill="currentColor" stroke="#101119" stroke-width="2"/>
+              <path d="M22.5 9Q23.5 16.3 30 17.5Q23.5 18.7 22.5 26Q21.5 18.7 15 17.5Q21.5 16.3 22.5 9" fill="#161723"/>
+            </g>
+          </svg>
+          NameCardGenerator
+        </h1>
+        <nav>
+          <button id="help"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1-1.5 2.3m0 3h.01"/></svg> 使い方</button>
+          <a href="https://github.com/Taka336/NameCardGenerator" target="_blank" rel="noopener" aria-label="GitHub でソースを見る"><svg aria-hidden="true" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.68.08-.68 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.14-2.95-.12-.28-.5-1.4.1-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.52 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.1 2.91.71.77 1.14 1.75 1.14 2.95 0 4.23-2.57 5.16-5.02 5.43.4.34.75 1 .75 2.03v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg></a>
+        </nav>
+      </div>
+    </header>
     <main>
       <section class="preview" aria-label="カードプレビュー">
-        <canvas id="card-container" width="1062" height="1548" role="img"></canvas>
-        <div class="frame-options" role="group" aria-label="カードの種類">
-          <button type="button" value="通常" aria-pressed="true">通常（黄土色）</button>
-          <button type="button" value="効果" aria-pressed="false">効果（赤褐色）</button>
+        <div class="stage">
+          <div class="stage-top">
+            <h2><span class="live"></span>ライブプレビュー</h2>
+            <button class="icon" id="expand" aria-label="カードを拡大"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></button>
+          </div>
+          <div class="art">
+            <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <button id="zoom" aria-label="カードを拡大表示">
+              <canvas id="card-container" width="1062" height="1548" role="img"></canvas>
+            </button>
+          </div>
+          <div class="frame-options" role="group" aria-label="カードの種類">
+            <button value="通常" aria-pressed="true"><span></span>通常</button>
+            <button value="効果" aria-pressed="false"><span></span>効果</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="download-btn" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> 画像を保存</button>
+          <button id="tweet-btn" aria-label="Xでシェア"><svg aria-hidden="true" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M3 3h5.7l4.56 6.17L18.5 3h2l-6.33 7.41L21.8 21H16l-4.98-6.84L5.1 21H3l7.04-8.13zm2.96 1.5 10.78 15h2.1L7.96 4.5z"/></svg> シェア</button>
         </div>
       </section>
 
       <form id="editor" aria-label="カード編集">
+        <div class="editor-top">
+          <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h8m4 0h4M4 17h4m4 0h8"/><circle cx="14" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg> カード編集</h2>
+          <button type="button" id="reset-editor"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v5h5m-5-1a9 9 0 1 1 1 8"/></svg> リセット</button>
+        </div>
         <label>カード名
           <input id="card-name-input" type="text" placeholder="ほげほげ">
         </label>
-        <label>属性（職種）
-          <select id="card-attribute-input"></select>
-        </label>
-        <label>レベル（経験年数）
-          <select id="card-level-input">
-            <option value="1">1年未満</option>
-            <option value="2">1年以上3年未満</option>
-            <option value="3">3年以上5年未満</option>
-            <option value="4">5年以上10年未満</option>
-            <option value="5">10年以上20年未満</option>
-            <option value="6">20年以上30年未満</option>
-            <option value="7">30年以上40年未満</option>
-            <option value="8">40年以上</option>
-          </select>
-        </label>
-        <label>種族（得意領域）
-          <input id="card-category-input" type="text" list="specialties"
-            autocomplete="off" aria-describedby="specialty-help">
-        </label>
-        <datalist id="specialties"></datalist>
-        <small id="specialty-help">職種別の候補を検索するか、自由に入力できます。</small>
-        <label>カード画像
-          <input id="card-image-input" type="file" accept="image/png,image/jpeg">
-        </label>
-        <label>カードテキスト（自己紹介）
-          <textarea id="card-text-input" rows="3"
-            placeholder="何を考えているのかさっぱりわからない新人。たまに怒ると怖い。"></textarea>
-        </label>
         <div class="pair">
-          <label>ソーシャルアカウント
-            <select id="account-type-input">
-              <option>GitHub</option>
-              <option>Twitter</option>
+          <label>職種 <small>属性</small>
+            <select id="card-attribute-input"></select>
+          </label>
+          <label>経験年数 <small>レベル</small>
+            <select id="card-level-input">
+              <option value="1">1年未満</option>
+              <option value="2">1年以上3年未満</option>
+              <option value="3">3年以上5年未満</option>
+              <option value="4">5年以上10年未満</option>
+              <option value="5">10年以上20年未満</option>
+              <option value="6">20年以上30年未満</option>
+              <option value="7">30年以上40年未満</option>
+              <option value="8">40年以上</option>
             </select>
           </label>
+        </div>
+        <label>得意領域 <small>種族</small>
+          <input id="card-category-input" type="text" list="specialties" autocomplete="off"
+            aria-describedby="specialty-help">
+          <span class="hint" id="specialty-help">候補から選択、または自由に入力できます</span>
+        </label>
+        <datalist id="specialties"></datalist>
+        <div>
+          <label for="card-image-input">カード画像</label>
+          <div id="dropzone">
+            <img id="thumbnail" alt="" width="48" height="48">
+            <div><strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> 画像を選択<span> またはドロップ</span></strong>
+              <span class="hint">PNG・JPEG・WebP</span>
+            </div>
+            <input id="card-image-input" type="file" accept="image/png,image/jpeg,image/webp">
+          </div>
+          <output id="message" role="status"></output>
+        </div>
+        <label>自己紹介 <small>カードテキスト</small>
+          <textarea id="card-text-input" rows="3" placeholder="何を考えているのかさっぱりわからない新人。たまに怒ると怖い。"></textarea>
+          <span id="overflow" class="hint" hidden>カードに収まらない部分は省略されます</span>
+        </label>
+        <div class="pair social">
+          <label>SNS
+            <select id="account-type-input"><option>GitHub</option><option value="Twitter">X (Twitter)</option></select>
+          </label>
           <label>アカウントID
-            <input id="account-id-input" type="text" placeholder="HogeHoge">
+            <span class="handle"><input id="account-id-input" type="text" placeholder="HogeHoge" autocapitalize="off"></span>
           </label>
         </div>
-        <div class="pair">
-          <button id="download-btn" type="button" disabled>画像を保存</button>
-          <button id="tweet-btn" type="button">Xでシェア</button>
-        </div>
-        <output id="message" role="status"></output>
       </form>
     </main>
+    <button class="mobile" id="quick-preview"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></svg> プレビュー</button>
+    <dialog id="viewer" aria-label="カードプレビュー">
+      <button class="icon close" aria-label="閉じる"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      <img alt="カードの拡大プレビュー">
+      <button class="primary" id="viewer-save"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> 画像を保存</button>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <button class="icon close" aria-label="閉じる"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      <h2 id="guide-title">使い方</h2>
+      <ol>
+        <li>カード名や職種を入力します。経験年数を変えると、レベルと攻撃力・守備力が変わります。</li>
+        <li>画像を選びます。正方形に合わせて中央を切り抜きます。画像はブラウザ内で処理されます。</li>
+        <li>通常・効果の枠を選び、カードをタップすると拡大できます。</li>
+        <li>「画像を保存」でPNGをダウンロードできます。Xへの投稿に画像を付ける場合は、保存した画像を添付してください。</li>
+      </ol>
+    </dialog>
   </body>
 </html>

@@ -170,7 +170,7 @@ export function createCardRenderer(canvas) {
 
     label(card.number, 315, 382, 9, 100, "right");
     label(card.category, 24, 402, 12, 296);
-    drawDescription(ctx, card.text);
+    const truncated = drawDescription(ctx, card.text);
     box(29, 466, 296, .85, ink);
     label(`ATK/${card.attack}`, 175, 481, 14, 72);
     label(`DEF/${card.defense}`, 255, 481, 14, 70);
@@ -179,6 +179,7 @@ export function createCardRenderer(canvas) {
     box(322, 491, 13, 13, gradient(322, 491, 12, 9,
       ["#684b16", "#ffe693", "#9ee8dd", "#f4bdd5", "#fffbad", "#926633"]));
     label("✧", 328.5, 502, 12, 12, "center", "#845524");
+    return truncated;
   };
 }
 
@@ -198,11 +199,12 @@ function drawDescription(ctx, text) {
       if (char !== "\n") line += char;
     }
     if (lines.length === limit && size > 8) continue;
-    if (lines.length === limit) lines[limit - 1] += "…";
+    const truncated = lines.length === limit;
+    if (truncated) lines[limit - 1] += "…";
     else lines.push(line);
     ctx.fillStyle = "#22160e";
     ctx.textAlign = "left";
     lines.forEach((value, i) => ctx.fillText(value, 29, 404 + size + i * (size + 1), 296));
-    break;
+    return truncated;
   }
 }
