@@ -24,13 +24,11 @@ function postBody(card) {
   return `${card.name} (${card.attribute})属性\nレベル ${card.level}\n\n${card.category}\n${card.text}\n\n${formatStats(card)}\n\n`;
 }
 
-const hashtag = "開発チームの名刺";
-
 export function shareText(card, url) {
-  return `${postBody(card)}${url} #${hashtag}`;
+  return `${postBody(card)}${url}`;
 }
 
 export function shareUrl(card, url) {
-  const params = new URLSearchParams({ text: postBody(card), url, hashtags: hashtag });
+  const params = new URLSearchParams({ text: postBody(card), url });
   return "https://x.com/intent/tweet?" + params;
 }

@@ -45,8 +45,8 @@ test("共有文は記号や改行を保持し、アカウントIDは含めない
   const intent = new URL(shareUrl(card, url));
   assert.equal(intent.origin + intent.pathname, "https://x.com/intent/tweet");
   const params = intent.searchParams;
-  assert.equal(params.get("hashtags"), "開発チームの名刺");
-  assert.equal(shareText(card, url), params.get("text") + url + " #開発チームの名刺");
+  assert.equal(params.has("hashtags"), false);
+  assert.equal(shareText(card, url), params.get("text") + url);
   assert.equal(params.get("url"), url);
   assert.equal(params.get("text"), "A&B (企)属性\nレベル 4\n\n【C++族／通常】\n企画\n開発\n\nATK/1600　DEF/1200\n\n");
 });

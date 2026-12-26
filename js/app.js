@@ -1,4 +1,4 @@
-import { cardStamp, formatStats, rollStats, shareText, shareUrl } from "./card.js?v=share2";
+import { cardStamp, formatStats, rollStats, shareText, shareUrl } from "./card.js?v=share3";
 import { createCardRenderer } from "./renderer.js";
 import { roleGroups } from "./roles.js";
 
