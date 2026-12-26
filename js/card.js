@@ -20,11 +20,17 @@ export function formatStats({ attack, defense }) {
   return `ATK/${attack}　DEF/${defense}`;
 }
 
+function postBody(card) {
+  return `${card.name} (${card.attribute})属性\nレベル ${card.level}\n\n${card.category}\n${card.text}\n\n${formatStats(card)}\n\n`;
+}
+
+const hashtag = "開発チームの名刺";
+
+export function shareText(card, url) {
+  return `${postBody(card)}${url} #${hashtag}`;
+}
+
 export function shareUrl(card, url) {
-  const params = new URLSearchParams({
-    text: `${card.name} (${card.attribute})属性\nレベル ${card.level}\n\n${card.category}\n${card.text}\n\n${formatStats(card)}\n\n`,
-    url,
-    hashtags: "開発チームの名刺",
-  });
-  return "https://twitter.com/share?" + params;
+  const params = new URLSearchParams({ text: postBody(card), url, hashtags: hashtag });
+  return "https://x.com/intent/tweet?" + params;
 }

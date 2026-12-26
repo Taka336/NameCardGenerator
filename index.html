@@ -47,7 +47,7 @@
         </div>
         <div class="actions">
           <button class="primary" id="download-btn" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> 画像を保存</button>
-          <button id="tweet-btn" aria-label="Xでシェア"><svg aria-hidden="true" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M3 3h5.7l4.56 6.17L18.5 3h2l-6.33 7.41L21.8 21H16l-4.98-6.84L5.1 21H3l7.04-8.13zm2.96 1.5 10.78 15h2.1L7.96 4.5z"/></svg> シェア</button>
+          <button id="tweet-btn" aria-label="シェア" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M3 3h5.7l4.56 6.17L18.5 3h2l-6.33 7.41L21.8 21H16l-4.98-6.84L5.1 21H3l7.04-8.13zm2.96 1.5 10.78 15h2.1L7.96 4.5z"/></svg> シェア</button>
         </div>
       </section>
 
@@ -113,6 +113,19 @@
       <img alt="カードの拡大プレビュー">
       <button class="primary" id="viewer-save"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> 画像を保存</button>
     </dialog>
+    <dialog id="share-dialog" aria-labelledby="share-title">
+      <button class="icon close" aria-label="閉じる"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      <h2 id="share-title">カードをシェア</h2>
+      <p id="share-hint">共有メニューでXを選択してください。</p>
+      <button id="share-file" class="primary" disabled>画像付きで共有</button>
+      <button id="share-save" class="primary" hidden>カード画像を保存</button>
+      <a id="share-link" target="_blank" rel="noopener noreferrer">Xの投稿画面を開く（本文のみ）</a>
+      <label>投稿文
+        <textarea id="share-text" rows="5" readonly></textarea>
+      </label>
+      <button id="copy-post">投稿文をコピー</button>
+      <div id="share-status" role="status"></div>
+    </dialog>
     <dialog id="guide" aria-labelledby="guide-title">
       <button class="icon close" aria-label="閉じる"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
       <h2 id="guide-title">使い方</h2>
@@ -120,7 +133,7 @@
         <li>カード名や職種を入力します。経験年数を変えると、レベルと攻撃力・守備力が変わります。</li>
         <li>画像を選びます。正方形に合わせて中央を切り抜きます。画像はブラウザ内で処理されます。</li>
         <li>通常・効果の枠を選び、カードをタップすると拡大できます。</li>
-        <li>「画像を保存」でPNGをダウンロードできます。Xへの投稿に画像を付ける場合は、保存した画像を添付してください。</li>
+        <li>「画像を保存」でPNGをダウンロードできます。対応端末では「シェア」から「画像付きで共有」を押し、Xを選びます。本文のみのリンクを使う場合は、保存した画像を添付してください。</li>
       </ol>
     </dialog>
   </body>

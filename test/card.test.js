@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cardStamp, rollStats, shareUrl } from "../js/card.js";
+import { cardStamp, rollStats, shareText, shareUrl } from "../js/card.js";
 import { roleGroups } from "../js/roles.js";
 
 test("日付と番号は同じローカル時刻から生成する", () => {
@@ -42,7 +42,11 @@ test("共有文は記号や改行を保持し、アカウントIDは含めない
     text: "企画\n開発", attack: 1600, defense: 1200, author: "@sample",
   };
   const url = "https://example.org/?a=b&c=d";
-  const params = new URL(shareUrl(card, url)).searchParams;
+  const intent = new URL(shareUrl(card, url));
+  assert.equal(intent.origin + intent.pathname, "https://x.com/intent/tweet");
+  const params = intent.searchParams;
+  assert.equal(params.get("hashtags"), "開発チームの名刺");
+  assert.equal(shareText(card, url), params.get("text") + url + " #開発チームの名刺");
   assert.equal(params.get("url"), url);
   assert.equal(params.get("text"), "A&B (企)属性\nレベル 4\n\n【C++族／通常】\n企画\n開発\n\nATK/1600　DEF/1200\n\n");
 });

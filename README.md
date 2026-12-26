@@ -4,7 +4,7 @@
 [GitHub Pages で開く](https://taka336.github.io/NameCardGenerator/)
 
 ブラウザ標準の HTML、CSS、JavaScript と Canvas で動作します。ビルドやパッケージのインストールは不要です。
-画像はブラウザ内で処理します。X の共有画面にはカード名、属性、レベル、種族、自己紹介、ATK・DEF とページ URL を渡します。
+画像はブラウザ内で処理します。端末共有では PNG と投稿文を共有先に渡します。X の投稿リンクにはカード名、属性、レベル、種族、自己紹介、ATK・DEF とページ URL を渡します。
 
 ## 開発
 

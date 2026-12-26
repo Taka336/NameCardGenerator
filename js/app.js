@@ -1,4 +1,4 @@
-import { cardStamp, formatStats, rollStats, shareUrl } from "./card.js";
+import { cardStamp, formatStats, rollStats, shareText, shareUrl } from "./card.js";
 import { createCardRenderer } from "./renderer.js";
 import { roleGroups } from "./roles.js";
 
@@ -9,6 +9,7 @@ const role = document.querySelector("#card-attribute-input");
 const level = document.querySelector("#card-level-input");
 const specialty = document.querySelector("#card-category-input");
 const imageInput = document.querySelector("#card-image-input");
+const shareButton = document.querySelector("#tweet-btn");
 const download = document.querySelector("#download-btn");
 const message = document.querySelector("#message");
 const frames = document.querySelectorAll(".frame-options button");
@@ -90,7 +91,7 @@ let currentRequest;
 async function loadArtwork(file) {
   const next = new Image();
   currentRequest = next;
-  download.disabled = true;
+  shareButton.disabled = download.disabled = true;
   document.querySelector("#viewer-save").disabled = true;
   message.value = "";
   const url = file ? URL.createObjectURL(file) : "./image/001.webp";
@@ -114,7 +115,7 @@ async function loadArtwork(file) {
   } finally {
     if (file) URL.revokeObjectURL(url);
     if (next === currentRequest) {
-      download.disabled = !artwork.naturalWidth;
+      shareButton.disabled = download.disabled = !artwork.naturalWidth;
       document.querySelector("#viewer-save").disabled = download.disabled;
     }
   }
@@ -154,8 +155,72 @@ download.addEventListener("click", () => {
   });
 });
 
-document.querySelector("#tweet-btn").addEventListener("click", () => {
-  window.open(shareUrl(readCard(), location.href), "_blank", "noopener,noreferrer");
+const shareDialog = document.querySelector("#share-dialog");
+const shareFile = document.querySelector("#share-file");
+const shareSave = document.querySelector("#share-save");
+shareSave.addEventListener("click", () => download.click());
+const shareHint = document.querySelector("#share-hint");
+const shareStatus = document.querySelector("#share-status");
+const postText = document.querySelector("#share-text");
+let sharedImage;
+let shareVersion = 0;
+
+function offerManualShare() {
+  shareFile.hidden = true;
+  shareSave.hidden = false;
+  shareHint.textContent = "この環境では画像を直接共有できません。「カード画像を保存」を押してから、Xの投稿画面で添付してください。";
+}
+
+shareButton.addEventListener("click", () => {
+  const card = readCard();
+  const url = location.origin + location.pathname;
+  postText.value = shareText(card, url);
+  document.querySelector("#share-link").href = shareUrl(card, url);
+  shareStatus.textContent = "";
+  shareHint.textContent = "共有メニューでXを選択してください。本文が付かない場合は、投稿文をコピーして貼り付けてください。";
+  shareFile.hidden = false;
+  shareSave.hidden = true;
+  shareFile.disabled = true;
+  shareDialog.showModal();
+  if (!navigator.share || !navigator.canShare) return offerManualShare();
+
+  // Prepare before the next tap so navigator.share keeps user activation.
+  const version = shareVersion;
+  canvas.toBlob(blob => {
+    if (version !== shareVersion) return;
+    if (!blob) return offerManualShare();
+    const file = new File([blob], "nameCard.png", { type: "image/png" });
+    if (!navigator.canShare({ files: [file] })) return offerManualShare();
+    sharedImage = file;
+    shareFile.disabled = false;
+  });
+});
+
+shareDialog.addEventListener("close", () => {
+  shareVersion++;
+  sharedImage = null;
+});
+
+shareFile.addEventListener("click", async () => {
+  shareStatus.textContent = "";
+  try {
+    await navigator.share({ files: [sharedImage], text: postText.value });
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      offerManualShare();
+      shareStatus.textContent = "共有できませんでした。カードを保存し、Xの投稿画面で画像を添付してください。";
+    }
+  }
+});
+
+document.querySelector("#copy-post").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(postText.value);
+    shareStatus.textContent = "投稿文をコピーしました。";
+  } catch {
+    postText.select();
+    shareStatus.textContent = "選択した投稿文を手動でコピーしてください。";
+  }
 });
 
 function setFrame(value) {
