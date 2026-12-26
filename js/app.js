@@ -1,5 +1,5 @@
-import { cardStamp, drawEdition, formatStats, rollStats, shareText, shareUrl } from "./card.js?v=edition1";
-import { createCardRenderer } from "./renderer.js?v=edition1";
+import { cardStamp, drawEdition, formatStats, rollStats, shareText, shareUrl } from "./card.js?v=print2";
+import { createCardRenderer } from "./renderer.js?v=print2";
 import { roleGroups } from "./roles.js";
 
 const canvas = document.querySelector("#card-container");

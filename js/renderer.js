@@ -1,4 +1,4 @@
-import { createHologram, drawFoilName, decorateFrame } from "./foil.js?v=edition1";
+import { createHologram, drawFoilName } from "./foil.js?v=print2";
 
 // Print at 3x preview resolution, with the 59:86 aspect ratio of a small card.
 export function createCardRenderer(canvas) {
@@ -75,7 +75,7 @@ export function createCardRenderer(canvas) {
   }
 
   let cachedFrame;
-  function makeFrame(type, rarity) {
+  function makeFrame(type) {
     ctx.save();
     box(0, 0, width, height, gradient(0, 0, 150, height,
       ["#393d59", "#191b30", "#303455", "#18192e", "#383d55"]), 8);
@@ -109,12 +109,11 @@ export function createCardRenderer(canvas) {
       ["#e1c6a0", "#f7ead3", "#efdbba", "#f8ead3", "#e7cba5"]));
     texture(.31);
     ctx.restore();
-    decorateFrame(ctx, rarity);
     const background = document.createElement("canvas");
     background.width = canvas.width;
     background.height = canvas.height;
     background.getContext("2d").drawImage(canvas, 0, 0);
-    cachedFrame = { type, rarity, background };
+    cachedFrame = { type, background };
   }
 
   function drawAttribute(attribute) {
@@ -155,19 +154,14 @@ export function createCardRenderer(canvas) {
 
   let hologram;
   return function drawCard(card, image) {
-    const ornate = card.rarity === "SR" || card.rarity === "UR";
     ctx.clearRect(0, 0, width, height);
-    if (cachedFrame?.type !== card.type || cachedFrame.rarity !== card.rarity) {
-      makeFrame(card.type, card.rarity);
-      hologram = null;
+    if (cachedFrame?.type !== card.type) {
+      makeFrame(card.type);
     } else {
       ctx.drawImage(cachedFrame.background, 0, 0, width, height);
     }
     if (card.rarity === "R" || card.rarity === "UR") {
       drawFoilName(ctx, card.name, "700 24px " + serif, card.rarity === "UR");
-    } else if (card.rarity === "SR") {
-      const foil = gradient(29, 25, 155, 25, ["#fcf4ff", "#96f3ff", "#fff7ce", "#ffb7fa", "#f0ffff"]);
-      label(card.name, 29, 49, 24, 260, "left", foil);
     } else {
       label(card.name, 29, 49, 24, 260);
     }
@@ -178,17 +172,13 @@ export function createCardRenderer(canvas) {
       const w = image.naturalWidth, h = image.naturalHeight;
       const crop = Math.min(w, h);
       ctx.drawImage(image, (w - crop) / 2, (h - crop) / 2, crop, crop, 41, 94, 272, 272);
-      if (ornate) {
-        hologram ??= createHologram(272 * scale, card.rarity === "UR");
+      if (card.rarity === "SR" || card.rarity === "UR") {
+        hologram ??= createHologram(272 * scale);
         ctx.save();
         ctx.globalCompositeOperation = "overlay";
         ctx.drawImage(hologram, 41, 94, 272, 272);
-        // Retain a trace of color even over pure white artwork.
-        ctx.globalCompositeOperation = "source-over";
-        ctx.globalAlpha = .31;
-        ctx.drawImage(hologram, 41, 94, 272, 272);
         ctx.globalCompositeOperation = "screen";
-        ctx.globalAlpha = .45;
+        ctx.globalAlpha = .32;
         ctx.drawImage(hologram, 41, 94, 272, 272);
         ctx.restore();
       }
@@ -198,7 +188,7 @@ export function createCardRenderer(canvas) {
       }
     }
 
-    label(card.number, ornate ? 271 : 315, 382, 9, 100, "right");
+    label(card.number, 315, 382, 9, 100, "right");
     label(card.category, 24, 402, 12, 296);
     const truncated = drawDescription(ctx, card.text);
     box(29, 466, 296, .85, ink);
