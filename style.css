@@ -270,8 +270,8 @@ body:has(dialog[open]) { overflow: hidden; }
 
 #share-dialog { max-height: 90dvh; }
 #share-dialog p { color: #c8c9da; margin-block: 18px; }
-#share-dialog :is(.primary, a, #copy-post) { width: 100%; margin-bottom: 12px; }
-#share-dialog :is(a, #copy-post) {
+#share-dialog :is(.primary, a, #share-body, #copy-post) { width: 100%; margin-bottom: 12px; }
+#share-dialog :is(a, #share-body, #copy-post) {
   min-height: 46px;
   background: #262734;
   border: 1px solid #404151;

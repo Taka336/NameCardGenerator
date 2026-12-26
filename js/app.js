@@ -1,4 +1,4 @@
-import { cardStamp, formatStats, rollStats, shareText, shareUrl } from "./card.js";
+import { cardStamp, formatStats, rollStats, shareText, shareUrl } from "./card.js?v=share2";
 import { createCardRenderer } from "./renderer.js";
 import { roleGroups } from "./roles.js";
 
@@ -157,6 +157,10 @@ download.addEventListener("click", () => {
 
 const shareDialog = document.querySelector("#share-dialog");
 const shareFile = document.querySelector("#share-file");
+const shareBody = document.querySelector("#share-body");
+const shareLink = document.querySelector("#share-link");
+// Android can hand X web intents to the app as profile links.
+const android = navigator.userAgentData?.platform === "Android" || /Android/i.test(navigator.userAgent);
 const shareSave = document.querySelector("#share-save");
 shareSave.addEventListener("click", () => download.click());
 const shareHint = document.querySelector("#share-hint");
@@ -175,7 +179,9 @@ shareButton.addEventListener("click", () => {
   const card = readCard();
   const url = location.origin + location.pathname;
   postText.value = shareText(card, url);
-  document.querySelector("#share-link").href = shareUrl(card, url);
+  shareLink.hidden = android;
+  if (!android) shareLink.href = shareUrl(card, url);
+  if (shareBody) shareBody.hidden = !android || !navigator.share;
   shareStatus.textContent = "";
   shareHint.textContent = "共有メニューでXを選択してください。本文が付かない場合は、投稿文をコピーして貼り付けてください。";
   shareFile.hidden = false;
@@ -201,17 +207,21 @@ shareDialog.addEventListener("close", () => {
   sharedImage = null;
 });
 
-shareFile.addEventListener("click", async () => {
+async function shareWithDevice(withImage) {
   shareStatus.textContent = "";
   try {
-    await navigator.share({ files: [sharedImage], text: postText.value });
+    const payload = { text: postText.value };
+    if (withImage) payload.files = [sharedImage];
+    await navigator.share(payload);
   } catch (error) {
-    if (error.name !== "AbortError") {
-      offerManualShare();
-      shareStatus.textContent = "共有できませんでした。カードを保存し、Xの投稿画面で画像を添付してください。";
-    }
+    if (error.name === "AbortError") return;
+    if (withImage) offerManualShare();
+    shareStatus.textContent = "共有できませんでした。投稿文をコピーし、Xアプリで新しいポストに貼り付けてください。";
   }
-});
+}
+
+shareFile.addEventListener("click", () => shareWithDevice(true));
+shareBody?.addEventListener("click", () => shareWithDevice(false));
 
 document.querySelector("#copy-post").addEventListener("click", async () => {
   try {
